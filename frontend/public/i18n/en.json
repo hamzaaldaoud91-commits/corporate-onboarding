@@ -1,0 +1,359 @@
+{
+  "app": {
+    "name": "Corporate Onboarding",
+    "tagline": "Relationship Manager workspace",
+    "skipToContent": "Skip to main content"
+  },
+  "common": {
+    "back": "Back",
+    "cancel": "Cancel",
+    "close": "Close",
+    "dismiss": "Dismiss",
+    "edit": "Edit",
+    "editItem": "Edit {{name}}",
+    "remove": "Remove",
+    "removeItem": "Remove {{name}}",
+    "retry": "Retry",
+    "optional": "optional",
+    "select": "Select…",
+    "loading": "Loading…",
+    "actions": "Actions",
+    "verified": "Verified",
+    "locked": "Locked",
+    "saveAndContinue": "Save and continue",
+    "saveAndReturn": "Save and return to review"
+  },
+  "status": {
+    "Draft": "Draft",
+    "Submitted": "Submitted",
+    "Approved": "Approved",
+    "Rejected": "Rejected"
+  },
+  "companyType": {
+    "Mainland": "Mainland",
+    "FreeZone": "Free Zone",
+    "ForeignBranch": "Foreign Branch"
+  },
+  "stakeholderType": {
+    "Individual": "Individual",
+    "Entity": "Entity"
+  },
+  "dashboard": {
+    "title": "Corporate account applications",
+    "subtitle": "Start a new onboarding or resume a draft.",
+    "newApplication": "New Corporate Account onboarding",
+    "search": "Search",
+    "searchPlaceholder": "Company name or reference",
+    "status": "Status",
+    "allStatuses": "All statuses",
+    "clearFilters": "Clear filters",
+    "loadError": "We couldn't load the applications.",
+    "noMatches": "No applications match these filters.",
+    "empty": "No applications yet.",
+    "tableCaption": "Corporate account applications",
+    "columns": {
+      "reference": "Reference",
+      "company": "Company",
+      "created": "Created",
+      "status": "Status"
+    },
+    "resume": "Resume",
+    "resumeNamed": "Resume the application of {{company}}",
+    "count": "{{count}} application(s)"
+  },
+  "wizard": {
+    "backToDashboard": "Dashboard",
+    "titleNew": "New Corporate Account onboarding",
+    "notYetDraft": "Becomes a draft after step 3",
+    "stepOf": "Step {{current}} of {{total}}",
+    "progress": "Application steps",
+    "completed": "completed",
+    "notAvailable": "not available yet",
+    "notEditable": "Application {{reference}} has been submitted and can't be changed.",
+    "steps": {
+      "lead": "Lead and OTP",
+      "tradeLicence": "Trade licence",
+      "company": "Company and account",
+      "stakeholders": "Stakeholders",
+      "documents": "Documents",
+      "review": "Review and submit"
+    }
+  },
+  "steps": {
+    "lead": {
+      "title": "Lead details and verification",
+      "company": "Company and representative",
+      "mobile": "Mobile number",
+      "email": "Business email"
+    },
+    "tradeLicence": {
+      "title": "Trade licence",
+      "document": "Licence document",
+      "details": "Licence details",
+      "ocrFilled": "We filled in these details from the document. Please check them.",
+      "ocrFailed": "We couldn't read this document. Please enter the details yourself."
+    },
+    "company": {
+      "title": "Company and corporate account details",
+      "company": "Company",
+      "account": "Corporate account",
+      "typeChangeTitle": "Change the company type?",
+      "typeChangeMessage": "The new type has a different document checklist. {{count}} uploaded document(s) not on it will be removed.",
+      "typeChangeConfirm": "Change and remove"
+    },
+    "stakeholders": {
+      "title": "Stakeholders",
+      "total": "Total ownership: {{total}}%",
+      "count": "{{count}} of {{max}} stakeholders",
+      "add": "Add stakeholder",
+      "addTitle": "Add a stakeholder",
+      "editTitle": "Edit stakeholder",
+      "saveChanges": "Save changes",
+      "usTitle": "US person (FATCA)",
+      "empty": "No stakeholders yet. Add at least one.",
+      "added": "{{name}} added.",
+      "removed": "{{name}} removed.",
+      "removeTitle": "Remove stakeholder?",
+      "removeMessage": "{{name}} will be removed from this application.",
+      "columns": {
+        "name": "Name",
+        "type": "Type",
+        "role": "Role",
+        "country": "Nationality / country",
+        "ownership": "Ownership"
+      }
+    },
+    "documents": {
+      "title": "Supporting documents",
+      "checklistFor": "Checklist for a {{type}} company",
+      "uploadedCount": "{{count}} of {{total}} uploaded",
+      "optional": "You can submit now and send the remaining documents later."
+    },
+    "review": {
+      "title": "Review and submit"
+    }
+  },
+  "fields": {
+    "companyName": "Company name",
+    "representativeName": "Representative full name",
+    "mobile": "Mobile number",
+    "email": "Business email",
+    "otpCode": "Verification code",
+    "tradeLicenceFile": "Trade licence",
+    "licenceNumber": "Licence number",
+    "legalType": "Legal type",
+    "issueDate": "Issue date",
+    "expiryDate": "Expiry date",
+    "companyType": "Company type",
+    "staffRange": "Number of staff",
+    "sector": "Sector",
+    "industry": "Industry",
+    "emirate": "Emirate",
+    "branch": "Branch",
+    "currencies": "Account currencies",
+    "stakeholderType": "Stakeholder type",
+    "fullName": "Full name",
+    "nationality": "Nationality",
+    "dateOfBirth": "Date of birth",
+    "passportNumber": "Passport number",
+    "entityName": "Entity name",
+    "countryOfIncorporation": "Country of incorporation",
+    "registrationNumber": "Registration number",
+    "role": "Role",
+    "ownership": "Ownership",
+    "usTaxId": "TIN / SSN",
+    "usAddressLine": "US address",
+    "usCity": "City",
+    "usState": "State",
+    "usZipCode": "ZIP code"
+  },
+  "hints": {
+    "representativeName": "Letters only: first and last name.",
+    "mobile": "9 digits starting with 5.",
+    "email": "A company address, not Gmail, Hotmail or similar.",
+    "licenceNumber": "As printed on the licence.",
+    "licenceLocked": "Locked after the duplicate check.",
+    "industry": "Choose a sector first.",
+    "branch": "Choose an emirate first.",
+    "currencies": "Select one or more currencies",
+    "ownership": "0 to 100, up to two decimals.",
+    "usTaxId": "Exactly 9 digits."
+  },
+  "otp": {
+    "sendMobile": "Send code by SMS",
+    "sendEmail": "Send code by email",
+    "verify": "Verify",
+    "resend": "Send a new code",
+    "resendIn": "New code in {{seconds}} s",
+    "sentTo": "We sent a 6-digit code to {{target}}.",
+    "expiresIn": "Code expires in {{time}}",
+    "mobileFirst": "Verify the mobile number first.",
+    "mobileVerified": "Mobile number verified",
+    "emailVerified": "Business email verified",
+    "demoCode": "Demo: the code is {{code}}"
+  },
+  "validation": {
+    "companyName": "Please enter a valid Company Name",
+    "representativeName": "Please enter a valid Full Name",
+    "businessEmail": "Please enter a valid Business Email",
+    "personalEmail": "Please use a business email address, not a personal one",
+    "mobile": "Please enter a valid Mobile Number",
+    "otpCode": "Please enter the 6-digit code",
+    "mobileNotVerified": "Please verify the Mobile Number",
+    "emailNotVerified": "Please verify the Business Email",
+    "licenceFile": "Please upload the Trade Licence",
+    "licenceNumber": "Please enter a valid Trade Licence Number",
+    "legalType": "Please select a Legal Type",
+    "issueDate": "Please enter a valid Issue Date",
+    "expiryDate": "Please enter a valid Expiry Date",
+    "licenceExpired": "This trade licence has expired. Please upload a valid licence to continue",
+    "companyType": "Please select a Company Type",
+    "sector": "Please select a Sector",
+    "industry": "Please select an Industry",
+    "staffRange": "Please select the Number of Staff",
+    "emirate": "Please select an Emirate",
+    "branch": "Please select a Branch",
+    "currencies": "Please select at least one Currency",
+    "stakeholderType": "Please select a Stakeholder Type",
+    "role": "Please select a Role",
+    "ownership": "Please enter a valid Ownership Percentage",
+    "fullName": "Please enter a valid Full Name",
+    "nationality": "Please select a Nationality",
+    "dateOfBirth": "Please enter a valid Date of Birth",
+    "minimumAge": "Stakeholder must be at least 18 years old",
+    "passportNumber": "Please enter a valid Passport Number",
+    "entityName": "Please enter a valid Entity Name",
+    "countryOfIncorporation": "Please select a Country of Incorporation",
+    "registrationNumber": "Please enter a valid Registration Number",
+    "usTaxId": "Please enter a valid TIN/SSN (9 digits)",
+    "usAddressLine": "Please enter a valid Address",
+    "usCity": "Please enter a valid City",
+    "usState": "Please select a State",
+    "usZipCode": "Please enter a valid ZIP Code",
+    "stakeholdersRequired": "Please add at least one stakeholder",
+    "stakeholdersMaximum": "You can add up to 10 stakeholders",
+    "ownershipTotal": "Total ownership cannot exceed 100%",
+    "kfsAndTerms": "Please accept the Key Facts Statement and Terms & Conditions",
+    "declaration": "Please accept the Declaration",
+    "fixErrors": "Some fields need your attention."
+  },
+  "files": {
+    "dropHere": "Drag a file here, or",
+    "browse": "Choose a file",
+    "upload": "Upload",
+    "replace": "Replace",
+    "uploadLicence": "Upload the trade licence",
+    "replaceLicence": "Replace the trade licence",
+    "rules": "{{kinds}}, up to {{max}} MB",
+    "checking": "Checking the file…",
+    "uploading": "Uploading",
+    "empty": "The file is empty",
+    "invalidType": "Only {{allowed}} files are allowed",
+    "tooLarge": "File size must not exceed {{max}} MB",
+    "contentMismatch": "The file content doesn't match its type. Please upload the original file."
+  },
+  "documents": {
+    "status": {
+      "missing": "Not uploaded",
+      "checking": "Checking…",
+      "uploading": "Uploading {{progress}}%",
+      "uploaded": "Uploaded",
+      "invalid": "Not accepted",
+      "failed": "Upload failed"
+    },
+    "removeTitle": "Remove document?",
+    "removeMessage": "{{name}} will be removed.",
+    "waitForUploads": "Please wait for the uploads to finish."
+  },
+  "duplicate": {
+    "title": "This trade licence is already in use",
+    "messageDraft": "Application {{reference}} for this trade licence is still in progress. You can resume it instead of starting a new one.",
+    "messageSubmitted": "Application {{reference}} for this trade licence already exists ({{status}}). A new application can't be opened for it.",
+    "backToDashboard": "Back to dashboard",
+    "resume": "Resume that application"
+  },
+  "review": {
+    "consents": "Consents",
+    "kfsAndTerms": "I have read and accept the Key Facts Statement (KFS) and the Terms & Conditions",
+    "declaration": "I declare that the information given is true and complete",
+    "promotional": "I agree to receive offers and news from the bank",
+    "readKfs": "Read the Key Facts Statement",
+    "readTerms": "Read the Terms & Conditions",
+    "kfsTitle": "Key Facts Statement",
+    "kfsText": "Corporate current account. Monthly fee: AED 50, waived with an average balance of AED 50,000. Cheque book: free. Interest: none. This is sample text for the demo.",
+    "termsTitle": "Terms & Conditions",
+    "termsText": "The account is governed by the bank's general terms for corporate accounts. This is sample text for the demo.",
+    "submit": "Submit application",
+    "editSection": "Edit {{section}}"
+  },
+  "submitted": {
+    "title": "Application submitted",
+    "message": "The application for {{company}} has been sent for approval.",
+    "reference": "Reference number",
+    "backToDashboard": "Back to dashboard"
+  },
+  "apiErrors": {
+    "Network": "We couldn't reach the server. Check your connection and try again.",
+    "Validation": "Some details were not accepted. Please check the highlighted fields.",
+    "Server": {
+      "Unexpected": "Something went wrong. Please try again."
+    },
+    "Otp": {
+      "Incorrect": "Incorrect code. You have {{attemptsRemaining}} attempt(s) left.",
+      "Expired": "This code has expired. Please request a new code.",
+      "MaxAttempts": "Maximum attempts reached. Please request a new code.",
+      "TooSoon": "Please wait {{retryAfterSeconds}} seconds before requesting a new code.",
+      "NotFound": "This code is no longer valid. Please request a new code.",
+      "MobileNotVerified": "Please verify the mobile number first."
+    },
+    "Application": {
+      "NotFound": "We couldn't find this application.",
+      "NotEditable": "This application has already been submitted and can no longer be changed.",
+      "StepNotAvailable": "Please complete the previous steps first.",
+      "MobileNotVerified": "Please verify the Mobile Number",
+      "EmailNotVerified": "Please verify the Business Email",
+      "LicenceFileMissing": "Please upload the Trade Licence",
+      "LicenceLocked": "The Trade Licence Number can't be changed once it has been saved.",
+      "DuplicateLicence": "An application already exists for this trade licence."
+    },
+    "Document": {
+      "Empty": "Please choose a file to upload.",
+      "ContentMismatch": "The file content doesn't match its type. Please upload the original file.",
+      "NotInChecklist": "This document isn't required for the selected company type.",
+      "NotFound": "This document hasn't been uploaded.",
+      "UploadFailed": "We couldn't upload the file. Please try again.",
+      "InvalidType": "Only {{allowed}} files are allowed",
+      "TooLarge": "File size must not exceed {{maxSizeMb}} MB"
+    },
+    "Submission": {
+      "AlreadySubmitted": "This application has already been submitted.",
+      "ServiceUnavailable": "We couldn't submit your application right now. Please try again."
+    },
+    "Request": {
+      "TooLarge": "The file is too large."
+    }
+  },
+  "demo": {
+    "button": "Demo tools",
+    "title": "Demo tools",
+    "otpCode": "OTP code",
+    "duplicateSubmitted": "Licence of a submitted application",
+    "duplicateDraft": "Licence of a draft",
+    "uploadFailure": "Failed upload",
+    "uploadFailureText": "Any file whose name contains \"{{keyword}}\"",
+    "failNext": "Make the next submission fail once",
+    "samples": "Sample files",
+    "reset": "Reset sample data",
+    "resetDone": "The sample data was reset.",
+    "sample": {
+      "valid": "a valid licence",
+      "expired": "an expired licence",
+      "duplicateSubmitted": "licence of a submitted application",
+      "duplicateDraft": "licence of a draft (resume)",
+      "unreadable": "OCR can't read it",
+      "document": "any checklist document",
+      "image": "a PNG for image documents",
+      "uploadFail": "the upload fails (retry)"
+    }
+  }
+}

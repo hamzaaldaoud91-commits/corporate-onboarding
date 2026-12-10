@@ -1,0 +1,91 @@
+<form [formGroup]="form" (ngSubmit)="next()" novalidate aria-labelledby="company-title">
+  <h2 id="company-title" class="step-title" tabindex="-1">{{ 'steps.company.title' | translate }}</h2>
+
+  <div class="card step-card">
+    <div class="card-body">
+      <h3 class="card-section-title">{{ 'steps.company.company' | translate }}</h3>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <app-form-field label="fields.companyType" [control]="form.controls.companyType" required>
+            <select appFieldControl class="form-select" formControlName="companyType">
+              <option value="">{{ 'common.select' | translate }}</option>
+              @for (option of refData.options('companyTypes'); track option.code) {
+                <option [value]="option.code">{{ language.nameOf(option) }}</option>
+              }
+            </select>
+          </app-form-field>
+        </div>
+        <div class="col-md-6">
+          <app-form-field label="fields.staffRange" [control]="form.controls.staffRange" required>
+            <select appFieldControl class="form-select" formControlName="staffRange">
+              <option value="">{{ 'common.select' | translate }}</option>
+              @for (option of refData.options('staffRanges'); track option.code) {
+                <option [value]="option.code">{{ language.nameOf(option) }}</option>
+              }
+            </select>
+          </app-form-field>
+        </div>
+        <div class="col-md-6">
+          <app-form-field label="fields.sector" [control]="form.controls.sector" required>
+            <select appFieldControl class="form-select" formControlName="sector">
+              <option value="">{{ 'common.select' | translate }}</option>
+              @for (option of refData.options('sectors'); track option.code) {
+                <option [value]="option.code">{{ language.nameOf(option) }}</option>
+              }
+            </select>
+          </app-form-field>
+        </div>
+        <div class="col-md-6">
+          <app-form-field label="fields.industry" [hint]="form.controls.sector.value ? undefined : 'hints.industry'"
+                          [control]="form.controls.industry" required>
+            <select appFieldControl class="form-select" formControlName="industry">
+              <option value="">{{ 'common.select' | translate }}</option>
+              @for (option of industries(); track option.code) {
+                <option [value]="option.code">{{ language.nameOf(option) }}</option>
+              }
+            </select>
+          </app-form-field>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card step-card mt-3">
+    <div class="card-body">
+      <h3 class="card-section-title">{{ 'steps.company.account' | translate }}</h3>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <app-form-field label="fields.emirate" [control]="form.controls.emirate" required>
+            <select appFieldControl class="form-select" formControlName="emirate">
+              <option value="">{{ 'common.select' | translate }}</option>
+              @for (option of refData.options('emirates'); track option.code) {
+                <option [value]="option.code">{{ language.nameOf(option) }}</option>
+              }
+            </select>
+          </app-form-field>
+        </div>
+        <div class="col-md-6">
+          <app-form-field label="fields.branch" [hint]="form.controls.emirate.value ? undefined : 'hints.branch'"
+                          [control]="form.controls.branch" required>
+            <select appFieldControl class="form-select" formControlName="branch">
+              <option value="">{{ 'common.select' | translate }}</option>
+              @for (option of branches(); track option.code) {
+                <option [value]="option.code">{{ language.nameOf(option) }}</option>
+              }
+            </select>
+          </app-form-field>
+        </div>
+        <div class="col-12">
+          <app-form-field #currencyField label="fields.currencies" [control]="form.controls.currencies" required>
+            <app-multi-select formControlName="currencies" [options]="currencies()" [inputId]="currencyField.controlId"
+                              [describedBy]="currencyField.describedBy()" [invalid]="!!currencyField.error()"
+                              placeholder="hints.currencies" legend="fields.currencies" />
+          </app-form-field>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-wizard-actions [blocked]="!canProceed()" [busy]="store.saving()" [nextLabel]="tools.nextLabel"
+                      (back)="tools.goBack()" (next)="next()" />
+</form>

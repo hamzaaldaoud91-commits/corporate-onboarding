@@ -1,0 +1,63 @@
+<form [formGroup]="form" (ngSubmit)="next()" novalidate aria-labelledby="lead-title">
+  <h2 id="lead-title" class="step-title" tabindex="-1">{{ 'steps.lead.title' | translate }}</h2>
+
+  <div class="card step-card">
+    <div class="card-body">
+      <h3 class="card-section-title">{{ 'steps.lead.company' | translate }}</h3>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <app-form-field label="fields.companyName" [control]="form.controls.companyName" required>
+            <input appFieldControl type="text" class="form-control" formControlName="companyName" autocomplete="organization" maxlength="100" />
+          </app-form-field>
+        </div>
+        <div class="col-md-6">
+          <app-form-field label="fields.representativeName" hint="hints.representativeName" [control]="form.controls.representativeName" required>
+            <input appFieldControl type="text" class="form-control" formControlName="representativeName" autocomplete="name" maxlength="100" />
+          </app-form-field>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 mt-0">
+    <div class="col-lg-6">
+      <div class="card step-card h-100">
+        <div class="card-body">
+          <h3 class="card-section-title">{{ 'steps.lead.mobile' | translate }}</h3>
+          <app-form-field label="fields.mobile" hint="hints.mobile" [control]="form.controls.mobile" required>
+            <div class="input-group" dir="ltr">
+              <span class="input-group-text">+971</span>
+              <input appFieldControl type="tel" class="form-control" formControlName="mobile" inputmode="numeric"
+                     autocomplete="tel-national" maxlength="9" placeholder="5XXXXXXXX" (input)="onlyDigits()" />
+            </div>
+          </app-form-field>
+          <app-otp-verification channel="Mobile" [target]="mobile()" [targetValid]="mobileValid()" [verified]="mobileVerified()"
+                                [applicationId]="store.id()" (verifiedChange)="onMobileVerified($event)" />
+          @if (attempted() && !mobileVerified()) {
+            <p class="text-danger small mt-2 mb-0" role="alert">{{ 'validation.mobileNotVerified' | translate }}</p>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card step-card h-100">
+        <div class="card-body">
+          <h3 class="card-section-title">{{ 'steps.lead.email' | translate }}</h3>
+          <app-form-field label="fields.email" hint="hints.email" [control]="form.controls.email" required>
+            <input appFieldControl type="email" class="form-control" formControlName="email" autocomplete="email" maxlength="254" dir="ltr" />
+          </app-form-field>
+          <app-otp-verification channel="Email" [target]="email()" [targetValid]="emailValid()" [verified]="emailVerified()"
+                                [enabled]="mobileVerified()" [mobileToken]="store.mobileVerification()?.token ?? null"
+                                [applicationId]="store.id()" (verifiedChange)="onEmailVerified($event)" />
+          @if (attempted() && !emailVerified()) {
+            <p class="text-danger small mt-2 mb-0" role="alert">{{ 'validation.emailNotVerified' | translate }}</p>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-wizard-actions [blocked]="!canProceed()" [busy]="store.saving()" backLabel="common.cancel"
+                      [nextLabel]="tools.nextLabel" (back)="tools.goBack()" (next)="next()" />
+</form>

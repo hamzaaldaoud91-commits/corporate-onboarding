@@ -1,0 +1,35 @@
+### Requests to try the API by hand (VS Code REST Client, Rider or Visual Studio).
+@api = http://localhost:5210/api
+
+### Dropdowns and checklists
+GET {{api}}/reference-data
+
+### Dashboard
+GET {{api}}/applications
+
+### Dashboard: drafts only
+GET {{api}}/applications?status=Draft
+
+### Send a mobile code (Development code: 123456)
+POST {{api}}/otp/send
+Content-Type: application/json
+
+{ "channel": "Mobile", "target": "501234567" }
+
+### Verify it: put the challengeId from the answer above
+POST {{api}}/otp/verify
+Content-Type: application/json
+
+{ "challengeId": "00000000-0000-0000-0000-000000000000", "code": "123456" }
+
+### Demo state: OTP code, scenario licence numbers, forced failure
+GET {{api}}/demo
+
+### Make the next submission fail once
+PUT {{api}}/demo/submission-failure
+Content-Type: application/json
+
+{ "enabled": true }
+
+### Back to the sample data
+POST {{api}}/demo/reset

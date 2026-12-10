@@ -1,0 +1,62 @@
+<div class="wizard">
+  <header class="wizard-header">
+    <div>
+      <a routerLink="/" class="back-link">
+        <i class="bi bi-arrow-left me-1 flip-rtl" aria-hidden="true"></i>{{ 'wizard.backToDashboard' | translate }}
+      </a>
+      <h1 class="h3 mb-1">
+        @if (store.application(); as application) {
+          {{ application.lead.companyName }}
+        } @else {
+          {{ 'wizard.titleNew' | translate }}
+        }
+      </h1>
+      @if (store.application(); as application) {
+        <p class="wizard-meta mb-0">
+          <span class="reference" dir="ltr">{{ application.reference }}</span>
+          @if (application.status) {
+            <app-status-badge [status]="application.status" />
+          } @else {
+            <span class="text-body-secondary small">{{ 'wizard.notYetDraft' | translate }}</span>
+          }
+        </p>
+      }
+    </div>
+    <p class="wizard-progress-text mb-0" aria-hidden="true">
+      {{ 'wizard.stepOf' | translate: { current: currentStep(), total: steps.length } }}
+    </p>
+  </header>
+
+  <nav class="wizard-stepper" [attr.aria-label]="'wizard.progress' | translate">
+    <ol>
+      @for (step of steps; track step.number) {
+        @let state = stepState(step.number);
+        <li [class]="'step-' + state">
+          @if ((state === 'done' || state === 'open') && store.application(); as application) {
+            <a [routerLink]="['/onboarding', application.id, step.slug]">
+              <span class="step-number" aria-hidden="true">
+                @if (state === 'done') { <i class="bi bi-check-lg"></i> } @else { {{ step.number }} }
+              </span>
+              <span class="step-label">{{ step.label | translate }}</span>
+              @if (state === 'done') {
+                <span class="visually-hidden">({{ 'wizard.completed' | translate }})</span>
+              }
+            </a>
+          } @else {
+            <span [attr.aria-current]="state === 'current' ? 'step' : null">
+              <span class="step-number" aria-hidden="true">{{ step.number }}</span>
+              <span class="step-label">{{ step.label | translate }}</span>
+              @if (state === 'locked') {
+                <span class="visually-hidden">({{ 'wizard.notAvailable' | translate }})</span>
+              }
+            </span>
+          }
+        </li>
+      }
+    </ol>
+  </nav>
+
+  <section class="wizard-body">
+    <router-outlet />
+  </section>
+</div>

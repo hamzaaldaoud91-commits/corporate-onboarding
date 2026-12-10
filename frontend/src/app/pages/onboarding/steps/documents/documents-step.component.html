@@ -1,0 +1,32 @@
+<section aria-labelledby="documents-title">
+  <h2 id="documents-title" class="step-title" tabindex="-1">{{ 'steps.documents.title' | translate }}</h2>
+
+  <div class="card step-card">
+    <div class="card-body">
+      <div class="documents-summary">
+        <p class="mb-0">
+          @if (category(); as type) {
+            {{ 'steps.documents.checklistFor' | translate: { type: ('companyType.' + type | translate) } }}
+          }
+        </p>
+        <p class="mb-0 fw-semibold" role="status" data-testid="documents-count">
+          {{ 'steps.documents.uploadedCount' | translate: { count: uploadedCount(), total: checklist().length } }}
+        </p>
+      </div>
+      <p class="small text-body-secondary mb-0 mt-1">{{ 'steps.documents.optional' | translate }}</p>
+    </div>
+  </div>
+
+  @if (store.id(); as applicationId) {
+    <div class="document-list mt-3" role="list">
+      @for (requirement of checklist(); track requirement.code) {
+        <app-document-item [requirement]="requirement" [document]="documentFor(requirement.code)" [applicationId]="applicationId"
+                           (saved)="store.documentSaved($event)" (removed)="store.documentRemoved($event)"
+                           (busyChange)="onBusy(requirement.code, $event)" />
+      }
+    </div>
+  }
+
+  <app-wizard-actions [blocked]="busy()" [busy]="store.saving()" [nextLabel]="tools.nextLabel"
+                      (back)="tools.goBack()" (next)="next()" />
+</section>

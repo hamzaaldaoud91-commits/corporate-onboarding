@@ -1,0 +1,74 @@
+<form [formGroup]="form" (ngSubmit)="next()" novalidate aria-labelledby="licence-title">
+  <h2 id="licence-title" class="step-title" tabindex="-1">{{ 'steps.tradeLicence.title' | translate }}</h2>
+
+  <div class="card step-card">
+    <div class="card-body">
+      <h3 class="card-section-title">{{ 'steps.tradeLicence.document' | translate }}</h3>
+      <app-form-field #fileField label="fields.tradeLicenceFile" [control]="form.controls.fileId" required>
+        <app-file-drop [accept]="accept" [maxSizeMb]="maxSizeMb()" [controlId]="fileField.controlId"
+                       [describedBy]="fileField.describedBy()" [invalid]="!!fileError()" [disabled]="busy()"
+                       [buttonText]="store.licenceFile() ? 'files.replace' : 'files.browse'"
+                       [buttonLabel]="store.licenceFile() ? 'files.replaceLicence' : 'files.uploadLicence'"
+                       (fileSelected)="upload.select($event)" />
+      </app-form-field>
+      <app-upload-status [upload]="upload" [saved]="store.licenceFile()" />
+
+      @if (ocr(); as read) {
+        <div class="alert mt-3 mb-0" [class.alert-info]="read.succeeded" [class.alert-warning]="!read.succeeded" role="status">
+          <i class="bi me-2" [class.bi-magic]="read.succeeded" [class.bi-exclamation-triangle]="!read.succeeded" aria-hidden="true"></i>
+          {{ (read.succeeded ? 'steps.tradeLicence.ocrFilled' : 'steps.tradeLicence.ocrFailed') | translate }}
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="card step-card mt-3">
+    <div class="card-body">
+      <h3 class="card-section-title">{{ 'steps.tradeLicence.details' | translate }}</h3>
+
+      @if (expired()) {
+        <div class="alert alert-danger" role="alert" data-testid="licence-expired">
+          <i class="bi bi-calendar-x me-2" aria-hidden="true"></i>{{ 'validation.licenceExpired' | translate }}
+        </div>
+      }
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <app-form-field label="fields.licenceNumber" [hint]="locked() ? 'hints.licenceLocked' : 'hints.licenceNumber'"
+                          [control]="form.controls.licenceNumber" required>
+            <div class="input-group" dir="ltr">
+              @if (locked()) {
+                <span class="input-group-text"><i class="bi bi-lock-fill" aria-hidden="true"></i></span>
+              }
+              <input appFieldControl type="text" class="form-control text-uppercase" formControlName="licenceNumber"
+                     maxlength="20" autocomplete="off" [readonly]="locked()" />
+            </div>
+          </app-form-field>
+        </div>
+        <div class="col-md-6">
+          <app-form-field label="fields.legalType" [control]="form.controls.legalType" required>
+            <select appFieldControl class="form-select" formControlName="legalType">
+              <option value="">{{ 'common.select' | translate }}</option>
+              @for (option of refData.options('legalTypes'); track option.code) {
+                <option [value]="option.code">{{ language.nameOf(option) }}</option>
+              }
+            </select>
+          </app-form-field>
+        </div>
+        <div class="col-md-6">
+          <app-form-field label="fields.issueDate" [control]="form.controls.issueDate" required>
+            <input appFieldControl type="date" class="form-control" formControlName="issueDate" [max]="today" />
+          </app-form-field>
+        </div>
+        <div class="col-md-6">
+          <app-form-field label="fields.expiryDate" [control]="form.controls.expiryDate" required>
+            <input appFieldControl type="date" class="form-control" formControlName="expiryDate" />
+          </app-form-field>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-wizard-actions [blocked]="!canProceed()" [busy]="store.saving()" [nextLabel]="tools.nextLabel"
+                      (back)="tools.goBack()" (next)="next()" />
+</form>

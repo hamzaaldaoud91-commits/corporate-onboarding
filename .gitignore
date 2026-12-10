@@ -1,0 +1,15 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+backend/CorporateOnboarding.Api/App_Data/
+
+# Node / Angular (frontend/.gitignore has the rest)
+node_modules/
+
+# Editors and OS
+.idea/
+.DS_Store
+Thumbs.db

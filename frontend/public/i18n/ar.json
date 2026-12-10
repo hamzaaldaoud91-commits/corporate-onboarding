@@ -1,0 +1,359 @@
+{
+  "app": {
+    "name": "فتح حسابات الشركات",
+    "tagline": "مساحة عمل مدير العلاقات",
+    "skipToContent": "انتقل إلى المحتوى الرئيسي"
+  },
+  "common": {
+    "back": "السابق",
+    "cancel": "إلغاء",
+    "close": "إغلاق",
+    "dismiss": "إخفاء",
+    "edit": "تعديل",
+    "editItem": "تعديل {{name}}",
+    "remove": "حذف",
+    "removeItem": "حذف {{name}}",
+    "retry": "إعادة المحاولة",
+    "optional": "اختياري",
+    "select": "اختر…",
+    "loading": "جارٍ التحميل…",
+    "actions": "الإجراءات",
+    "verified": "تم التحقق",
+    "locked": "مقفل",
+    "saveAndContinue": "حفظ ومتابعة",
+    "saveAndReturn": "حفظ والعودة إلى المراجعة"
+  },
+  "status": {
+    "Draft": "مسودة",
+    "Submitted": "مقدَّم",
+    "Approved": "مقبول",
+    "Rejected": "مرفوض"
+  },
+  "companyType": {
+    "Mainland": "البر الرئيسي",
+    "FreeZone": "منطقة حرة",
+    "ForeignBranch": "فرع شركة أجنبية"
+  },
+  "stakeholderType": {
+    "Individual": "فرد",
+    "Entity": "شركة"
+  },
+  "dashboard": {
+    "title": "طلبات حسابات الشركات",
+    "subtitle": "ابدأ طلبًا جديدًا أو أكمل مسودة.",
+    "newApplication": "فتح حساب شركة جديد",
+    "search": "بحث",
+    "searchPlaceholder": "اسم الشركة أو الرقم المرجعي",
+    "status": "الحالة",
+    "allStatuses": "كل الحالات",
+    "clearFilters": "مسح عوامل التصفية",
+    "loadError": "تعذّر تحميل الطلبات.",
+    "noMatches": "لا توجد طلبات مطابقة.",
+    "empty": "لا توجد طلبات بعد.",
+    "tableCaption": "طلبات حسابات الشركات",
+    "columns": {
+      "reference": "الرقم المرجعي",
+      "company": "الشركة",
+      "created": "تاريخ الإنشاء",
+      "status": "الحالة"
+    },
+    "resume": "استكمال",
+    "resumeNamed": "استكمال طلب {{company}}",
+    "count": "عدد الطلبات: {{count}}"
+  },
+  "wizard": {
+    "backToDashboard": "لوحة الطلبات",
+    "titleNew": "فتح حساب شركة جديد",
+    "notYetDraft": "يصبح مسودة بعد الخطوة 3",
+    "stepOf": "الخطوة {{current}} من {{total}}",
+    "progress": "خطوات الطلب",
+    "completed": "مكتملة",
+    "notAvailable": "غير متاحة بعد",
+    "notEditable": "الطلب ⁦{{reference}}⁩ مقدَّم ولا يمكن تعديله.",
+    "steps": {
+      "lead": "البيانات والتحقق",
+      "tradeLicence": "الرخصة التجارية",
+      "company": "الشركة والحساب",
+      "stakeholders": "أصحاب المصلحة",
+      "documents": "المستندات",
+      "review": "المراجعة والتقديم"
+    }
+  },
+  "steps": {
+    "lead": {
+      "title": "البيانات الأولية والتحقق",
+      "company": "الشركة والممثل",
+      "mobile": "رقم الهاتف المتحرك",
+      "email": "البريد الإلكتروني للعمل"
+    },
+    "tradeLicence": {
+      "title": "الرخصة التجارية",
+      "document": "مستند الرخصة",
+      "details": "بيانات الرخصة",
+      "ocrFilled": "عبّأنا هذه البيانات من المستند. يرجى مراجعتها.",
+      "ocrFailed": "تعذّرت قراءة المستند. يرجى إدخال البيانات يدويًا."
+    },
+    "company": {
+      "title": "بيانات الشركة وحساب الشركة",
+      "company": "الشركة",
+      "account": "حساب الشركة",
+      "typeChangeTitle": "تغيير نوع الشركة؟",
+      "typeChangeMessage": "للنوع الجديد قائمة مستندات مختلفة. سيُحذف {{count}} من المستندات المرفوعة غير الموجودة فيها.",
+      "typeChangeConfirm": "تغيير وحذف"
+    },
+    "stakeholders": {
+      "title": "أصحاب المصلحة",
+      "total": "مجموع الملكية: ⁦{{total}}%⁩",
+      "count": "{{count}} من {{max}}",
+      "add": "إضافة",
+      "addTitle": "إضافة صاحب مصلحة",
+      "editTitle": "تعديل صاحب المصلحة",
+      "saveChanges": "حفظ التغييرات",
+      "usTitle": "شخص أمريكي (FATCA)",
+      "empty": "لم تتم إضافة أحد بعد. أضف واحدًا على الأقل.",
+      "added": "تمت إضافة {{name}}.",
+      "removed": "تم حذف {{name}}.",
+      "removeTitle": "حذف صاحب المصلحة؟",
+      "removeMessage": "سيُحذف {{name}} من هذا الطلب.",
+      "columns": {
+        "name": "الاسم",
+        "type": "النوع",
+        "role": "الصفة",
+        "country": "الجنسية / الدولة",
+        "ownership": "نسبة الملكية"
+      }
+    },
+    "documents": {
+      "title": "المستندات الداعمة",
+      "checklistFor": "قائمة مستندات شركة {{type}}",
+      "uploadedCount": "تم رفع {{count}} من {{total}}",
+      "optional": "يمكنك التقديم الآن وإرسال بقية المستندات لاحقًا."
+    },
+    "review": {
+      "title": "المراجعة والتقديم"
+    }
+  },
+  "fields": {
+    "companyName": "اسم الشركة",
+    "representativeName": "الاسم الكامل للممثل",
+    "mobile": "رقم الهاتف المتحرك",
+    "email": "البريد الإلكتروني للعمل",
+    "otpCode": "رمز التحقق",
+    "tradeLicenceFile": "الرخصة التجارية",
+    "licenceNumber": "رقم الرخصة",
+    "legalType": "الشكل القانوني",
+    "issueDate": "تاريخ الإصدار",
+    "expiryDate": "تاريخ الانتهاء",
+    "companyType": "نوع الشركة",
+    "staffRange": "عدد الموظفين",
+    "sector": "القطاع",
+    "industry": "النشاط",
+    "emirate": "الإمارة",
+    "branch": "الفرع",
+    "currencies": "عملات الحساب",
+    "stakeholderType": "النوع",
+    "fullName": "الاسم الكامل",
+    "nationality": "الجنسية",
+    "dateOfBirth": "تاريخ الميلاد",
+    "passportNumber": "رقم جواز السفر",
+    "entityName": "اسم الشركة",
+    "countryOfIncorporation": "دولة التأسيس",
+    "registrationNumber": "رقم التسجيل",
+    "role": "الصفة",
+    "ownership": "نسبة الملكية",
+    "usTaxId": "الرقم الضريبي الأمريكي (TIN / SSN)",
+    "usAddressLine": "العنوان في الولايات المتحدة",
+    "usCity": "المدينة",
+    "usState": "الولاية",
+    "usZipCode": "الرمز البريدي"
+  },
+  "hints": {
+    "representativeName": "أحرف فقط: الاسم الأول واسم العائلة.",
+    "mobile": "9 أرقام تبدأ بالرقم 5.",
+    "email": "بريد الشركة، وليس Gmail أو Hotmail أو ما يشبههما.",
+    "licenceNumber": "كما هو مطبوع على الرخصة.",
+    "licenceLocked": "مقفل بعد التحقق من عدم التكرار.",
+    "industry": "اختر القطاع أولًا.",
+    "branch": "اختر الإمارة أولًا.",
+    "currencies": "اختر عملة واحدة أو أكثر",
+    "ownership": "من 0 إلى 100، بمنزلتين عشريتين كحد أقصى.",
+    "usTaxId": "9 أرقام بالضبط."
+  },
+  "otp": {
+    "sendMobile": "إرسال الرمز برسالة نصية",
+    "sendEmail": "إرسال الرمز بالبريد",
+    "verify": "تحقق",
+    "resend": "إرسال رمز جديد",
+    "resendIn": "رمز جديد بعد {{seconds}} ث",
+    "sentTo": "أرسلنا رمزًا من 6 أرقام إلى ⁦{{target}}⁩.",
+    "expiresIn": "تنتهي صلاحية الرمز خلال {{time}}",
+    "mobileFirst": "تحقق من رقم الهاتف المتحرك أولًا.",
+    "mobileVerified": "تم التحقق من رقم الهاتف المتحرك",
+    "emailVerified": "تم التحقق من البريد الإلكتروني",
+    "demoCode": "للتجربة: الرمز هو {{code}}"
+  },
+  "validation": {
+    "companyName": "يرجى إدخال اسم شركة صحيح",
+    "representativeName": "يرجى إدخال اسم كامل صحيح",
+    "businessEmail": "يرجى إدخال بريد إلكتروني صحيح للعمل",
+    "personalEmail": "يرجى استخدام بريد العمل وليس بريدًا شخصيًا",
+    "mobile": "يرجى إدخال رقم هاتف متحرك صحيح",
+    "otpCode": "يرجى إدخال الرمز المكوّن من 6 أرقام",
+    "mobileNotVerified": "يرجى التحقق من رقم الهاتف المتحرك",
+    "emailNotVerified": "يرجى التحقق من البريد الإلكتروني للعمل",
+    "licenceFile": "يرجى رفع الرخصة التجارية",
+    "licenceNumber": "يرجى إدخال رقم رخصة تجارية صحيح",
+    "legalType": "يرجى اختيار الشكل القانوني",
+    "issueDate": "يرجى إدخال تاريخ إصدار صحيح",
+    "expiryDate": "يرجى إدخال تاريخ انتهاء صحيح",
+    "licenceExpired": "انتهت صلاحية هذه الرخصة التجارية. يرجى رفع رخصة سارية للمتابعة",
+    "companyType": "يرجى اختيار نوع الشركة",
+    "sector": "يرجى اختيار القطاع",
+    "industry": "يرجى اختيار النشاط",
+    "staffRange": "يرجى اختيار عدد الموظفين",
+    "emirate": "يرجى اختيار الإمارة",
+    "branch": "يرجى اختيار الفرع",
+    "currencies": "يرجى اختيار عملة واحدة على الأقل",
+    "stakeholderType": "يرجى اختيار النوع",
+    "role": "يرجى اختيار الصفة",
+    "ownership": "يرجى إدخال نسبة ملكية صحيحة",
+    "fullName": "يرجى إدخال اسم كامل صحيح",
+    "nationality": "يرجى اختيار الجنسية",
+    "dateOfBirth": "يرجى إدخال تاريخ ميلاد صحيح",
+    "minimumAge": "يجب ألا يقل عمر صاحب المصلحة عن 18 عامًا",
+    "passportNumber": "يرجى إدخال رقم جواز سفر صحيح",
+    "entityName": "يرجى إدخال اسم شركة صحيح",
+    "countryOfIncorporation": "يرجى اختيار دولة التأسيس",
+    "registrationNumber": "يرجى إدخال رقم تسجيل صحيح",
+    "usTaxId": "يرجى إدخال رقم TIN/SSN صحيح (9 أرقام)",
+    "usAddressLine": "يرجى إدخال عنوان صحيح",
+    "usCity": "يرجى إدخال اسم مدينة صحيح",
+    "usState": "يرجى اختيار الولاية",
+    "usZipCode": "يرجى إدخال رمز بريدي صحيح",
+    "stakeholdersRequired": "يرجى إضافة صاحب مصلحة واحد على الأقل",
+    "stakeholdersMaximum": "يمكنك إضافة 10 أصحاب مصلحة كحد أقصى",
+    "ownershipTotal": "لا يمكن أن يتجاوز مجموع الملكية ⁦100%⁩",
+    "kfsAndTerms": "يرجى الموافقة على بيان الحقائق الأساسية والشروط والأحكام",
+    "declaration": "يرجى الموافقة على الإقرار",
+    "fixErrors": "بعض الحقول تحتاج إلى مراجعة."
+  },
+  "files": {
+    "dropHere": "اسحب الملف إلى هنا، أو",
+    "browse": "اختر ملفًا",
+    "upload": "رفع",
+    "replace": "استبدال",
+    "uploadLicence": "رفع الرخصة التجارية",
+    "replaceLicence": "استبدال الرخصة التجارية",
+    "rules": "{{kindsAr}}، حتى {{max}} ميغابايت",
+    "checking": "جارٍ فحص الملف…",
+    "uploading": "جارٍ الرفع",
+    "empty": "الملف فارغ",
+    "invalidType": "يُسمح فقط بملفات {{allowedAr}}",
+    "tooLarge": "يجب ألا يتجاوز حجم الملف {{max}} ميغابايت",
+    "contentMismatch": "محتوى الملف لا يطابق نوعه. يرجى رفع الملف الأصلي."
+  },
+  "documents": {
+    "status": {
+      "missing": "لم يُرفع",
+      "checking": "جارٍ الفحص…",
+      "uploading": "جارٍ الرفع ⁦{{progress}}%⁩",
+      "uploaded": "تم الرفع",
+      "invalid": "غير مقبول",
+      "failed": "فشل الرفع"
+    },
+    "removeTitle": "حذف المستند؟",
+    "removeMessage": "سيُحذف الملف {{name}}.",
+    "waitForUploads": "يرجى الانتظار حتى ينتهي الرفع."
+  },
+  "duplicate": {
+    "title": "هذه الرخصة التجارية مستخدمة مسبقًا",
+    "messageDraft": "الطلب ⁦{{reference}}⁩ لهذه الرخصة ما زال قيد الإنجاز. يمكنك استكماله بدل بدء طلب جديد.",
+    "messageSubmitted": "يوجد طلب ⁦{{reference}}⁩ لهذه الرخصة ({{status}}). لا يمكن فتح طلب جديد لها.",
+    "backToDashboard": "العودة إلى لوحة الطلبات",
+    "resume": "استكمال ذلك الطلب"
+  },
+  "review": {
+    "consents": "الموافقات",
+    "kfsAndTerms": "قرأت بيان الحقائق الأساسية (KFS) والشروط والأحكام وأوافق عليها",
+    "declaration": "أقر بأن المعلومات المقدمة صحيحة وكاملة",
+    "promotional": "أوافق على تلقي العروض والأخبار من البنك",
+    "readKfs": "قراءة بيان الحقائق الأساسية",
+    "readTerms": "قراءة الشروط والأحكام",
+    "kfsTitle": "بيان الحقائق الأساسية",
+    "kfsText": "حساب جارٍ للشركات. الرسوم الشهرية: 50 درهمًا، وتُعفى عند متوسط رصيد 50,000 درهم. دفتر الشيكات: مجاني. الفائدة: لا يوجد. هذا نص تجريبي.",
+    "termsTitle": "الشروط والأحكام",
+    "termsText": "يخضع الحساب للشروط العامة لحسابات الشركات لدى البنك. هذا نص تجريبي.",
+    "submit": "تقديم الطلب",
+    "editSection": "تعديل {{section}}"
+  },
+  "submitted": {
+    "title": "تم تقديم الطلب",
+    "message": "أُرسل طلب {{company}} للموافقة.",
+    "reference": "الرقم المرجعي",
+    "backToDashboard": "العودة إلى لوحة الطلبات"
+  },
+  "apiErrors": {
+    "Network": "تعذّر الاتصال بالخادم. تحقق من الاتصال وحاول مجددًا.",
+    "Validation": "لم تُقبل بعض البيانات. يرجى مراجعة الحقول المحددة.",
+    "Server": {
+      "Unexpected": "حدث خطأ ما. يرجى المحاولة مجددًا."
+    },
+    "Otp": {
+      "Incorrect": "الرمز غير صحيح. تبقّى لك {{attemptsRemaining}} من المحاولات.",
+      "Expired": "انتهت صلاحية الرمز. يرجى طلب رمز جديد.",
+      "MaxAttempts": "استُنفدت المحاولات. يرجى طلب رمز جديد.",
+      "TooSoon": "يرجى الانتظار {{retryAfterSeconds}} ثانية قبل طلب رمز جديد.",
+      "NotFound": "هذا الرمز لم يعد صالحًا. يرجى طلب رمز جديد.",
+      "MobileNotVerified": "يرجى التحقق من رقم الهاتف المتحرك أولًا."
+    },
+    "Application": {
+      "NotFound": "تعذّر العثور على هذا الطلب.",
+      "NotEditable": "قُدّم هذا الطلب ولم يعد بالإمكان تعديله.",
+      "StepNotAvailable": "يرجى إكمال الخطوات السابقة أولًا.",
+      "MobileNotVerified": "يرجى التحقق من رقم الهاتف المتحرك",
+      "EmailNotVerified": "يرجى التحقق من البريد الإلكتروني للعمل",
+      "LicenceFileMissing": "يرجى رفع الرخصة التجارية",
+      "LicenceLocked": "لا يمكن تغيير رقم الرخصة التجارية بعد حفظه.",
+      "DuplicateLicence": "يوجد طلب مسبق لهذه الرخصة التجارية."
+    },
+    "Document": {
+      "Empty": "يرجى اختيار ملف لرفعه.",
+      "ContentMismatch": "محتوى الملف لا يطابق نوعه. يرجى رفع الملف الأصلي.",
+      "NotInChecklist": "هذا المستند غير مطلوب لنوع الشركة المختار.",
+      "NotFound": "لم يُرفع هذا المستند.",
+      "UploadFailed": "تعذّر رفع الملف. يرجى المحاولة مجددًا.",
+      "InvalidType": "يُسمح فقط بملفات {{allowed}}",
+      "TooLarge": "يجب ألا يتجاوز حجم الملف {{maxSizeMb}} ميغابايت"
+    },
+    "Submission": {
+      "AlreadySubmitted": "قُدّم هذا الطلب مسبقًا.",
+      "ServiceUnavailable": "تعذّر تقديم طلبك الآن. يرجى المحاولة مجددًا."
+    },
+    "Request": {
+      "TooLarge": "الملف كبير جدًا."
+    }
+  },
+  "demo": {
+    "button": "أدوات التجربة",
+    "title": "أدوات التجربة",
+    "otpCode": "رمز التحقق",
+    "duplicateSubmitted": "رخصة طلب مقدَّم",
+    "duplicateDraft": "رخصة مسودة",
+    "uploadFailure": "فشل الرفع",
+    "uploadFailureText": "أي ملف يحتوي اسمه على \"{{keyword}}\"",
+    "failNext": "إفشال التقديم التالي مرة واحدة",
+    "samples": "ملفات تجريبية",
+    "reset": "إعادة البيانات التجريبية",
+    "resetDone": "أُعيدت البيانات التجريبية.",
+    "sample": {
+      "valid": "رخصة سارية",
+      "expired": "رخصة منتهية",
+      "duplicateSubmitted": "رخصة طلب مقدَّم",
+      "duplicateDraft": "رخصة مسودة (استكمال)",
+      "unreadable": "لا يمكن قراءتها آليًا",
+      "document": "أي مستند من القائمة",
+      "image": "صورة PNG للمستندات المصورة",
+      "uploadFail": "يفشل الرفع (إعادة المحاولة)"
+    }
+  }
+}

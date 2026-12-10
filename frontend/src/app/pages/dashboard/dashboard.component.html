@@ -1,0 +1,97 @@
+<section aria-labelledby="dashboard-title">
+  <header class="page-header">
+    <div>
+      <h1 id="dashboard-title" class="h3 mb-1">{{ 'dashboard.title' | translate }}</h1>
+      <p class="text-body-secondary mb-0">{{ 'dashboard.subtitle' | translate }}</p>
+    </div>
+    <a routerLink="/onboarding/new" class="btn btn-primary btn-lg" data-testid="new-application">
+      <i class="bi bi-plus-lg me-2" aria-hidden="true"></i>{{ 'dashboard.newApplication' | translate }}
+    </a>
+  </header>
+
+  <div class="card step-card">
+    <div class="card-body">
+      <form class="filters" role="search" (ngSubmit)="applications.reload()">
+        <div class="filter-search">
+          <label for="search" class="form-label">{{ 'dashboard.search' | translate }}</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+            <input id="search" type="search" class="form-control" name="search" [ngModel]="search()" (ngModelChange)="search.set($event)"
+                   [placeholder]="'dashboard.searchPlaceholder' | translate" autocomplete="off" />
+          </div>
+        </div>
+        <div class="filter-status">
+          <label for="status" class="form-label">{{ 'dashboard.status' | translate }}</label>
+          <select id="status" class="form-select" name="status" [ngModel]="status()" (ngModelChange)="status.set($event)">
+            <option value="">{{ 'dashboard.allStatuses' | translate }}</option>
+            @for (option of statuses; track option) {
+              <option [value]="option">{{ 'status.' + option | translate }}</option>
+            }
+          </select>
+        </div>
+        @if (filtered()) {
+          <button type="button" class="btn btn-link" (click)="clearFilters()">{{ 'dashboard.clearFilters' | translate }}</button>
+        }
+      </form>
+
+      @if (applications.isLoading() && !applications.hasValue()) {
+        <div class="table-state" role="status">
+          <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>{{ 'common.loading' | translate }}
+        </div>
+      } @else if (applications.error()) {
+        <div class="table-state" role="alert">
+          <p class="mb-2">{{ 'dashboard.loadError' | translate }}</p>
+          <button type="button" class="btn btn-outline-primary btn-sm" (click)="applications.reload()">{{ 'common.retry' | translate }}</button>
+        </div>
+      } @else if (rows().length === 0) {
+        <div class="table-state">
+          <i class="bi bi-inbox fs-2 d-block mb-2" aria-hidden="true"></i>
+          <p class="mb-0">{{ (filtered() ? 'dashboard.noMatches' : 'dashboard.empty') | translate }}</p>
+        </div>
+      } @else {
+        <div class="table-responsive-cards">
+          <table class="table align-middle data-table mb-0" data-testid="applications-table" [attr.aria-busy]="applications.isLoading()">
+            <caption class="visually-hidden">{{ 'dashboard.tableCaption' | translate }}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{{ 'dashboard.columns.reference' | translate }}</th>
+                <th scope="col">{{ 'dashboard.columns.company' | translate }}</th>
+                <th scope="col" [attr.aria-sort]="sort() === 'newest' ? 'descending' : 'ascending'">
+                  <button type="button" class="sort-button" (click)="toggleSort()">
+                    {{ 'dashboard.columns.created' | translate }}
+                    <i class="bi" [class.bi-sort-down]="sort() === 'newest'" [class.bi-sort-up]="sort() === 'oldest'" aria-hidden="true"></i>
+                  </button>
+                </th>
+                <th scope="col">{{ 'dashboard.columns.status' | translate }}</th>
+                <th scope="col"><span class="visually-hidden">{{ 'common.actions' | translate }}</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of rows(); track row.id) {
+                <tr>
+                  <td [attr.data-label]="'dashboard.columns.reference' | translate" class="reference" dir="ltr">{{ row.reference }}</td>
+                  <td [attr.data-label]="'dashboard.columns.company' | translate" class="fw-semibold">{{ row.companyName }}</td>
+                  <td [attr.data-label]="'dashboard.columns.created' | translate">
+                    <time [attr.datetime]="row.createdAt">{{ row.createdAt | date: 'd MMM y, HH:mm' : undefined : language.locale() }}</time>
+                  </td>
+                  <td [attr.data-label]="'dashboard.columns.status' | translate"><app-status-badge [status]="row.status" /></td>
+                  <td class="text-end">
+                    @if (row.status === 'Draft') {
+                      <a class="btn btn-sm btn-outline-primary" [routerLink]="['/onboarding', row.id]"
+                         [attr.aria-label]="'dashboard.resumeNamed' | translate: { company: row.companyName }">
+                        <i class="bi bi-play-fill me-1" aria-hidden="true"></i>{{ 'dashboard.resume' | translate }}
+                      </a>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="small text-body-secondary mt-3 mb-0" role="status">
+          {{ 'dashboard.count' | translate: { count: rows().length } }}
+        </p>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,159 @@
+<section aria-labelledby="review-title">
+  <h2 id="review-title" class="step-title" tabindex="-1">{{ 'steps.review.title' | translate }}</h2>
+
+  @if (application(); as app) {
+    <div class="review-grid">
+      <article class="card step-card review-section">
+        <div class="card-body">
+          <header class="review-section-head">
+            <h3 class="card-section-title mb-0">{{ 'wizard.steps.lead' | translate }}</h3>
+            <a class="btn btn-sm btn-outline-primary" [routerLink]="editLink(1)" [queryParams]="{ returnTo: 'review' }"
+               [attr.aria-label]="'review.editSection' | translate: { section: ('wizard.steps.lead' | translate) }">
+              <i class="bi bi-pencil me-1" aria-hidden="true"></i>{{ 'common.edit' | translate }}
+            </a>
+          </header>
+          <dl class="review-list">
+            <dt>{{ 'fields.companyName' | translate }}</dt><dd>{{ app.lead.companyName }}</dd>
+            <dt>{{ 'fields.representativeName' | translate }}</dt><dd>{{ app.lead.representativeName }}</dd>
+            <dt>{{ 'fields.email' | translate }}</dt>
+            <dd dir="ltr" class="text-start-rtl">{{ app.lead.email }} <i class="bi bi-patch-check-fill text-success" [title]="'common.verified' | translate"></i><span class="visually-hidden">{{ 'common.verified' | translate }}</span></dd>
+            <dt>{{ 'fields.mobile' | translate }}</dt>
+            <dd dir="ltr" class="text-start-rtl">+971 {{ app.lead.mobile }} <i class="bi bi-patch-check-fill text-success" [title]="'common.verified' | translate"></i><span class="visually-hidden">{{ 'common.verified' | translate }}</span></dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card step-card review-section">
+        <div class="card-body">
+          <header class="review-section-head">
+            <h3 class="card-section-title mb-0">{{ 'wizard.steps.tradeLicence' | translate }}</h3>
+            <a class="btn btn-sm btn-outline-primary" [routerLink]="editLink(2)" [queryParams]="{ returnTo: 'review' }"
+               [attr.aria-label]="'review.editSection' | translate: { section: ('wizard.steps.tradeLicence' | translate) }">
+              <i class="bi bi-pencil me-1" aria-hidden="true"></i>{{ 'common.edit' | translate }}
+            </a>
+          </header>
+          <dl class="review-list">
+            <dt>{{ 'fields.licenceNumber' | translate }}</dt>
+            <dd>
+              <span dir="ltr" data-testid="review-licence-number">{{ app.tradeLicence.licenceNumber }}</span>
+              <span class="badge text-bg-light border ms-2"><i class="bi bi-lock-fill me-1" aria-hidden="true"></i>{{ 'common.locked' | translate }}</span>
+            </dd>
+            <dt>{{ 'fields.legalType' | translate }}</dt><dd>{{ refData.name('legalTypes', app.tradeLicence.legalType) }}</dd>
+            <dt>{{ 'fields.issueDate' | translate }}</dt><dd>{{ app.tradeLicence.issueDate | date: 'mediumDate' : undefined : language.locale() }}</dd>
+            <dt>{{ 'fields.expiryDate' | translate }}</dt><dd>{{ app.tradeLicence.expiryDate | date: 'mediumDate' : undefined : language.locale() }}</dd>
+            <dt>{{ 'fields.tradeLicenceFile' | translate }}</dt><dd>{{ app.tradeLicence.file?.fileName ?? '—' }}</dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card step-card review-section">
+        <div class="card-body">
+          <header class="review-section-head">
+            <h3 class="card-section-title mb-0">{{ 'wizard.steps.company' | translate }}</h3>
+            <a class="btn btn-sm btn-outline-primary" [routerLink]="editLink(3)" [queryParams]="{ returnTo: 'review' }"
+               [attr.aria-label]="'review.editSection' | translate: { section: ('wizard.steps.company' | translate) }">
+              <i class="bi bi-pencil me-1" aria-hidden="true"></i>{{ 'common.edit' | translate }}
+            </a>
+          </header>
+          <dl class="review-list">
+            <dt>{{ 'fields.companyType' | translate }}</dt><dd>{{ refData.name('companyTypes', app.company.companyType) }}</dd>
+            <dt>{{ 'fields.sector' | translate }}</dt><dd>{{ refData.name('sectors', app.company.sector) }}</dd>
+            <dt>{{ 'fields.industry' | translate }}</dt><dd>{{ refData.name('industries', app.company.industry) }}</dd>
+            <dt>{{ 'fields.staffRange' | translate }}</dt><dd>{{ refData.name('staffRanges', app.company.staffRange) }}</dd>
+            <dt>{{ 'fields.emirate' | translate }}</dt><dd>{{ refData.name('emirates', app.company.emirate) }}</dd>
+            <dt>{{ 'fields.branch' | translate }}</dt><dd>{{ refData.name('branches', app.company.branch) }}</dd>
+            <dt>{{ 'fields.currencies' | translate }}</dt>
+            <dd>
+              @for (currency of app.company.currencies; track currency) {
+                <span class="badge text-bg-primary me-1">{{ currency }}</span>
+              }
+            </dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card step-card review-section">
+        <div class="card-body">
+          <header class="review-section-head">
+            <h3 class="card-section-title mb-0">{{ 'wizard.steps.stakeholders' | translate }}</h3>
+            <a class="btn btn-sm btn-outline-primary" [routerLink]="editLink(4)" [queryParams]="{ returnTo: 'review' }"
+               [attr.aria-label]="'review.editSection' | translate: { section: ('wizard.steps.stakeholders' | translate) }">
+              <i class="bi bi-pencil me-1" aria-hidden="true"></i>{{ 'common.edit' | translate }}
+            </a>
+          </header>
+          <ul class="review-people">
+            @for (stakeholder of app.stakeholders; track stakeholder.id) {
+              <li>
+                <span>
+                  <i class="bi me-1" [class.bi-person]="stakeholder.type === 'Individual'" [class.bi-building]="stakeholder.type === 'Entity'" aria-hidden="true"></i>
+                  {{ stakeholder.type === 'Individual' ? stakeholder.fullName : stakeholder.entityName }}
+                  <span class="text-body-secondary small">· {{ refData.name('stakeholderRoles', stakeholder.role) }}</span>
+                </span>
+                <span dir="ltr">{{ stakeholder.ownershipPercentage | number: '1.0-2' }}%</span>
+              </li>
+            }
+          </ul>
+          <p class="mb-0 small fw-semibold">{{ 'steps.stakeholders.total' | translate: { total: (total() | number: '1.0-2') } }}</p>
+        </div>
+      </article>
+
+      <article class="card step-card review-section review-wide">
+        <div class="card-body">
+          <header class="review-section-head">
+            <h3 class="card-section-title mb-0">{{ 'wizard.steps.documents' | translate }}</h3>
+            <a class="btn btn-sm btn-outline-primary" [routerLink]="editLink(5)" [queryParams]="{ returnTo: 'review' }"
+               [attr.aria-label]="'review.editSection' | translate: { section: ('wizard.steps.documents' | translate) }">
+              <i class="bi bi-pencil me-1" aria-hidden="true"></i>{{ 'common.edit' | translate }}
+            </a>
+          </header>
+          <ul class="review-docs">
+            @for (requirement of checklist(); track requirement.code) {
+              @let document = documentFor(requirement.code);
+              <li>
+                <i class="bi" [class.bi-check-circle-fill]="document" [class.text-success]="document" [class.bi-circle]="!document"
+                   [class.text-body-secondary]="!document" aria-hidden="true"></i>
+                <span>{{ language.nameOf(requirement) }}</span>
+                <span class="small text-body-secondary">
+                  {{ document ? document.fileName + ' · ' + formatFileSize(document.sizeBytes) : ('documents.status.missing' | translate) }}
+                </span>
+              </li>
+            }
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <form class="card step-card mt-3" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="card-body">
+        <h3 class="card-section-title">{{ 'review.consents' | translate }}</h3>
+        <app-form-field label="review.kfsAndTerms" layout="check" [control]="form.controls.kfsAndTermsAccepted" required>
+          <input appFieldControl class="form-check-input" type="checkbox" formControlName="kfsAndTermsAccepted" />
+        </app-form-field>
+        <p class="consent-links">
+          <button type="button" class="btn btn-link btn-sm p-0" (click)="showTerms('kfs')">{{ 'review.readKfs' | translate }}</button>
+          <span aria-hidden="true">·</span>
+          <button type="button" class="btn btn-link btn-sm p-0" (click)="showTerms('terms')">{{ 'review.readTerms' | translate }}</button>
+        </p>
+        <app-form-field label="review.declaration" layout="check" [control]="form.controls.declarationAccepted" required>
+          <input appFieldControl class="form-check-input" type="checkbox" formControlName="declarationAccepted" />
+        </app-form-field>
+        <app-form-field label="review.promotional" layout="check" [control]="form.controls.promotionalConsent">
+          <input appFieldControl class="form-check-input" type="checkbox" formControlName="promotionalConsent" />
+        </app-form-field>
+
+        @if (failure(); as message) {
+          <div class="alert alert-danger d-flex align-items-center gap-3 mt-3 mb-0" role="alert" data-testid="submit-failure">
+            <i class="bi bi-cloud-slash fs-4" aria-hidden="true"></i>
+            <span class="flex-grow-1">{{ message.key | translate: message.params }}</span>
+            <button type="button" class="btn btn-outline-danger" (click)="submit()" [disabled]="store.saving()">
+              <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>{{ 'common.retry' | translate }}
+            </button>
+          </div>
+        }
+      </div>
+    </form>
+  }
+
+  <app-wizard-actions [blocked]="!canSubmit()" [busy]="store.saving()" nextLabel="review.submit"
+                      (back)="tools.goBack()" (next)="submit()" />
+</section>

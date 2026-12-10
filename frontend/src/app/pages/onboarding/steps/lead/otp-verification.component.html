@@ -1,0 +1,60 @@
+<div class="otp-box" [attr.data-testid]="'otp-' + channel().toLowerCase()">
+  @if (verified()) {
+    <p class="otp-verified mb-0" role="status">
+      <i class="bi bi-patch-check-fill me-1" aria-hidden="true"></i>{{ verifiedLabel() | translate }}
+    </p>
+  } @else if (!challenge()) {
+    <button type="button" class="btn btn-outline-primary" [class.btn-blocked]="!canSend()"
+            [attr.aria-disabled]="canSend() ? null : 'true'" [attr.aria-describedby]="statusId" (click)="send()">
+      @if (sending()) {
+        <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+      }
+      {{ sendLabel() | translate }}
+    </button>
+    <div [id]="statusId" class="small mt-1" aria-live="polite">
+      @if (error(); as message) {
+        <span class="text-danger">{{ message.key | translate: message.params }}</span>
+      } @else if (!enabled()) {
+        <span class="text-body-secondary">{{ 'otp.mobileFirst' | translate }}</span>
+      }
+    </div>
+  } @else {
+    <p class="small mb-2">{{ 'otp.sentTo' | translate: { target: challenge()!.maskedTarget } }}</p>
+    <label class="form-label" [for]="codeId">{{ 'fields.otpCode' | translate }}</label>
+    <div class="otp-entry">
+      <input [id]="codeId" type="text" class="form-control otp-input" inputmode="numeric" autocomplete="one-time-code"
+             maxlength="6" dir="ltr" [formControl]="code" [attr.aria-describedby]="statusId"
+             [attr.aria-invalid]="error() ? 'true' : null" [class.is-invalid]="error()" (keydown.enter)="$event.preventDefault(); verify()" />
+      <button type="button" class="btn btn-primary" [disabled]="verifying() || locked() || timer.expired()" (click)="verify()">
+        @if (verifying()) {
+          <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+        }
+        {{ 'otp.verify' | translate }}
+      </button>
+    </div>
+    <div [id]="statusId" class="small mt-1" aria-live="polite">
+      @if (error(); as message) {
+        <span class="text-danger"><i class="bi bi-exclamation-circle me-1" aria-hidden="true"></i>{{ message.key | translate: message.params }}</span>
+      } @else if (timer.expired()) {
+        <span class="text-danger">{{ 'apiErrors.Otp.Expired' | translate }}</span>
+      }
+    </div>
+    <div class="otp-footer">
+      @if (!timer.expired() && !locked()) {
+        <span class="text-body-secondary small">
+          <i class="bi bi-clock me-1" aria-hidden="true"></i>{{ 'otp.expiresIn' | translate: { time: timer.remainingLabel() } }}
+        </span>
+      }
+      <button type="button" class="btn btn-link btn-sm px-0" [disabled]="!timer.canResend() || sending()" (click)="send()">
+        @if (timer.canResend()) {
+          {{ 'otp.resend' | translate }}
+        } @else {
+          {{ 'otp.resendIn' | translate: { seconds: timer.resendIn() } }}
+        }
+      </button>
+    </div>
+    @if (demo.state()?.otpCode; as demoCode) {
+      <p class="demo-hint mb-0"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>{{ 'otp.demoCode' | translate: { code: demoCode } }}</p>
+    }
+  }
+</div>

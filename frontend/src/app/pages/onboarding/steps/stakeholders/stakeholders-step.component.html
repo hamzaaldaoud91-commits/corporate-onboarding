@@ -1,0 +1,92 @@
+<section aria-labelledby="stakeholders-title">
+  <h2 id="stakeholders-title" class="step-title" tabindex="-1">{{ 'steps.stakeholders.title' | translate }}</h2>
+
+  <div class="card step-card">
+    <div class="card-body">
+      <div class="ownership-summary">
+        <div>
+          <p class="mb-1 fw-semibold" id="ownership-total">
+            {{ 'steps.stakeholders.total' | translate: { total: (total() | number: '1.0-2') } }}
+          </p>
+          <p class="mb-0 small text-body-secondary">
+            {{ 'steps.stakeholders.count' | translate: { count: list().length, max: maximum } }}
+          </p>
+        </div>
+        <button type="button" class="btn btn-primary" [class.btn-blocked]="full()" [attr.aria-disabled]="full() ? 'true' : null"
+                data-testid="add-stakeholder" (click)="add()">
+          <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>{{ 'steps.stakeholders.add' | translate }}
+        </button>
+      </div>
+      <div class="progress ownership-bar" role="progressbar" aria-labelledby="ownership-total"
+           [attr.aria-valuenow]="total()" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar" [class.bg-danger]="overLimit()" [class.bg-success]="total() === 100"
+             [style.width.%]="total() > 100 ? 100 : total()"></div>
+      </div>
+      @if (full()) {
+        <p class="small text-body-secondary mt-2 mb-0">{{ 'validation.stakeholdersMaximum' | translate }}</p>
+      }
+
+      @if (shownErrors().length) {
+        <div class="alert alert-danger mt-3 mb-0" role="alert" data-error-summary tabindex="-1">
+          @for (error of shownErrors(); track error) {
+            <p class="mb-0"><i class="bi bi-exclamation-circle me-2" aria-hidden="true"></i>{{ error | translate }}</p>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  @if (list().length === 0) {
+    <div class="empty-state mt-3">
+      <i class="bi bi-people" aria-hidden="true"></i>
+      <p class="mb-0">{{ 'steps.stakeholders.empty' | translate }}</p>
+    </div>
+  } @else {
+    <div class="table-responsive-cards mt-3">
+      <table class="table align-middle data-table">
+        <caption class="visually-hidden">{{ 'steps.stakeholders.title' | translate }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'steps.stakeholders.columns.name' | translate }}</th>
+            <th scope="col">{{ 'steps.stakeholders.columns.type' | translate }}</th>
+            <th scope="col">{{ 'steps.stakeholders.columns.role' | translate }}</th>
+            <th scope="col">{{ 'steps.stakeholders.columns.country' | translate }}</th>
+            <th scope="col" class="text-end">{{ 'steps.stakeholders.columns.ownership' | translate }}</th>
+            <th scope="col"><span class="visually-hidden">{{ 'common.actions' | translate }}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (stakeholder of list(); track stakeholder.localId) {
+            <tr>
+              <td [attr.data-label]="'steps.stakeholders.columns.name' | translate" class="fw-semibold">
+                {{ displayName(stakeholder) }}
+                @if (isUs(stakeholder)) {
+                  <span class="badge text-bg-light border ms-1" [title]="'steps.stakeholders.usTitle' | translate">FATCA</span>
+                }
+              </td>
+              <td [attr.data-label]="'steps.stakeholders.columns.type' | translate">{{ 'stakeholderType.' + stakeholder.type | translate }}</td>
+              <td [attr.data-label]="'steps.stakeholders.columns.role' | translate">{{ refData.name('stakeholderRoles', stakeholder.role) }}</td>
+              <td [attr.data-label]="'steps.stakeholders.columns.country' | translate">{{ country(stakeholder) }}</td>
+              <td [attr.data-label]="'steps.stakeholders.columns.ownership' | translate" class="text-end" dir="ltr">
+                {{ stakeholder.ownershipPercentage | number: '1.0-2' }}%
+              </td>
+              <td class="text-end text-nowrap">
+                <button type="button" class="btn btn-sm btn-outline-secondary me-1" (click)="edit(stakeholder)"
+                        [attr.aria-label]="'common.editItem' | translate: { name: displayName(stakeholder) }">
+                  <i class="bi bi-pencil" aria-hidden="true"></i><span class="d-none d-md-inline ms-1">{{ 'common.edit' | translate }}</span>
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-danger" (click)="remove(stakeholder)"
+                        [attr.aria-label]="'common.removeItem' | translate: { name: displayName(stakeholder) }">
+                  <i class="bi bi-trash" aria-hidden="true"></i><span class="d-none d-md-inline ms-1">{{ 'common.remove' | translate }}</span>
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <app-wizard-actions [blocked]="!canProceed()" [busy]="store.saving()" [nextLabel]="tools.nextLabel"
+                      (back)="tools.goBack()" (next)="next()" />
+</section>

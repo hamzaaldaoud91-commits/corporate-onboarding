@@ -1,0 +1,140 @@
+<form class="app-dialog app-dialog-wide" [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <div class="app-dialog-header">
+    <h2 class="h5 mb-0" id="stakeholder-dialog-title">
+      {{ (editing ? 'steps.stakeholders.editTitle' : 'steps.stakeholders.addTitle') | translate }}
+    </h2>
+    <button type="button" class="btn-close" [attr.aria-label]="'common.close' | translate" (click)="cancel()"></button>
+  </div>
+
+  <div class="app-dialog-body">
+    <fieldset class="mb-3">
+      <legend class="form-label fs-6">{{ 'fields.stakeholderType' | translate }} <span class="required-mark" aria-hidden="true">*</span></legend>
+      <div class="segmented" role="presentation">
+        <input class="btn-check" type="radio" id="type-individual" value="Individual" formControlName="type" />
+        <label class="btn btn-outline-primary" for="type-individual"><i class="bi bi-person me-1" aria-hidden="true"></i>{{ 'stakeholderType.Individual' | translate }}</label>
+        <input class="btn-check" type="radio" id="type-entity" value="Entity" formControlName="type" />
+        <label class="btn btn-outline-primary" for="type-entity"><i class="bi bi-building me-1" aria-hidden="true"></i>{{ 'stakeholderType.Entity' | translate }}</label>
+      </div>
+      @if (form.controls.type.touched && !type()) {
+        <div class="invalid-feedback d-block" role="alert">{{ 'validation.stakeholderType' | translate }}</div>
+      }
+    </fieldset>
+
+    @if (type()) {
+      <div class="row g-3">
+        @if (type() === 'Individual') {
+          <div class="col-md-6">
+            <app-form-field label="fields.fullName" [control]="form.controls.fullName" required>
+              <input appFieldControl type="text" class="form-control" formControlName="fullName" autocomplete="off" maxlength="100" />
+            </app-form-field>
+          </div>
+          <div class="col-md-6">
+            <app-form-field label="fields.nationality" [control]="form.controls.nationality" required>
+              <select appFieldControl class="form-select" formControlName="nationality">
+                <option value="">{{ 'common.select' | translate }}</option>
+                @for (option of refData.options('countries'); track option.code) {
+                  <option [value]="option.code">{{ language.nameOf(option) }}</option>
+                }
+              </select>
+            </app-form-field>
+          </div>
+          <div class="col-md-6">
+            <app-form-field label="fields.dateOfBirth" [control]="form.controls.dateOfBirth" required>
+              <input appFieldControl type="date" class="form-control" formControlName="dateOfBirth" [max]="today" />
+            </app-form-field>
+          </div>
+          <div class="col-md-6">
+            <app-form-field label="fields.passportNumber" [control]="form.controls.passportNumber" required>
+              <input appFieldControl type="text" class="form-control text-uppercase" formControlName="passportNumber" maxlength="12" dir="ltr" />
+            </app-form-field>
+          </div>
+        } @else {
+          <div class="col-md-6">
+            <app-form-field label="fields.entityName" [control]="form.controls.entityName" required>
+              <input appFieldControl type="text" class="form-control" formControlName="entityName" maxlength="150" />
+            </app-form-field>
+          </div>
+          <div class="col-md-6">
+            <app-form-field label="fields.countryOfIncorporation" [control]="form.controls.countryOfIncorporation" required>
+              <select appFieldControl class="form-select" formControlName="countryOfIncorporation">
+                <option value="">{{ 'common.select' | translate }}</option>
+                @for (option of refData.options('countries'); track option.code) {
+                  <option [value]="option.code">{{ language.nameOf(option) }}</option>
+                }
+              </select>
+            </app-form-field>
+          </div>
+          <div class="col-md-6">
+            <app-form-field label="fields.registrationNumber" [control]="form.controls.registrationNumber" required>
+              <input appFieldControl type="text" class="form-control text-uppercase" formControlName="registrationNumber" maxlength="30" dir="ltr" />
+            </app-form-field>
+          </div>
+        }
+        <div class="col-md-6">
+          <app-form-field label="fields.role" [control]="form.controls.role" required>
+            <select appFieldControl class="form-select" formControlName="role">
+              <option value="">{{ 'common.select' | translate }}</option>
+              @for (option of refData.options('stakeholderRoles'); track option.code) {
+                <option [value]="option.code">{{ language.nameOf(option) }}</option>
+              }
+            </select>
+          </app-form-field>
+        </div>
+        <div class="col-md-6">
+          <app-form-field label="fields.ownership" hint="hints.ownership" [control]="form.controls.ownershipPercentage" required>
+            <div class="input-group" dir="ltr">
+              <input appFieldControl type="number" class="form-control" formControlName="ownershipPercentage" min="0" max="100" step="0.01" inputmode="decimal" />
+              <span class="input-group-text">%</span>
+            </div>
+          </app-form-field>
+        </div>
+      </div>
+
+      @if (usPerson()) {
+        <fieldset class="us-section mt-3" formGroupName="usAddress" data-testid="us-section">
+          <legend class="h6"><i class="bi bi-flag me-2" aria-hidden="true"></i>{{ 'steps.stakeholders.usTitle' | translate }}</legend>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <app-form-field label="fields.usTaxId" hint="hints.usTaxId" [control]="form.controls.usTaxId" required>
+                <input appFieldControl type="text" class="form-control" [formControl]="form.controls.usTaxId" inputmode="numeric"
+                       maxlength="9" dir="ltr" autocomplete="off" (input)="onlyDigits('usTaxId')" />
+              </app-form-field>
+            </div>
+            <div class="col-md-6">
+              <app-form-field label="fields.usAddressLine" [control]="form.controls.usAddress.controls.addressLine" required>
+                <input appFieldControl type="text" class="form-control" formControlName="addressLine" maxlength="100" dir="ltr" />
+              </app-form-field>
+            </div>
+            <div class="col-md-4">
+              <app-form-field label="fields.usCity" [control]="form.controls.usAddress.controls.city" required>
+                <input appFieldControl type="text" class="form-control" formControlName="city" maxlength="50" dir="ltr" />
+              </app-form-field>
+            </div>
+            <div class="col-md-4">
+              <app-form-field label="fields.usState" [control]="form.controls.usAddress.controls.state" required>
+                <select appFieldControl class="form-select" formControlName="state">
+                  <option value="">{{ 'common.select' | translate }}</option>
+                  @for (option of refData.options('usStates'); track option.code) {
+                    <option [value]="option.code">{{ language.nameOf(option) }}</option>
+                  }
+                </select>
+              </app-form-field>
+            </div>
+            <div class="col-md-4">
+              <app-form-field label="fields.usZipCode" [control]="form.controls.usAddress.controls.zipCode" required>
+                <input appFieldControl type="text" class="form-control" formControlName="zipCode" maxlength="10" inputmode="numeric" dir="ltr" />
+              </app-form-field>
+            </div>
+          </div>
+        </fieldset>
+      }
+    }
+  </div>
+
+  <div class="app-dialog-footer">
+    <button type="button" class="btn btn-outline-secondary" (click)="cancel()">{{ 'common.cancel' | translate }}</button>
+    <button type="submit" class="btn btn-primary" data-testid="save-stakeholder">
+      {{ (editing ? 'steps.stakeholders.saveChanges' : 'steps.stakeholders.add') | translate }}
+    </button>
+  </div>
+</form>
